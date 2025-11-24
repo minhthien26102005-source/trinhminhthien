@@ -1,0 +1,139 @@
+using Sinhvien;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class App
+{
+	static void Main(string[] args)
+	{
+		Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+		// Danh sách mẫu theo yêu cầu đề
+		List<Pupil> danhSach = new List<Pupil>()
+		{
+			new Pupil(10, "An", 16),
+			new Pupil(11, "Bao", 18),
+			new Pupil(12, "Anh", 15),
+			new Pupil(13, "Cuong", 14),
+			new Pupil(14, "Amy", 17)
+		};
+
+		bool stop = false;
+
+		while (!stop)
+		{
+			Menu();
+			Console.Write("Chọn chức năng: ");
+			string pick = Console.ReadLine();
+			Console.Clear();
+
+			switch (pick)
+			{
+				case "1":
+					InTatCa(danhSach);
+					break;
+
+				case "2":
+					InTuoi15_18(danhSach);
+					break;
+
+				case "3":
+					InTenBatDauA(danhSach);
+					break;
+
+				case "4":
+					TinhTongTuoi(danhSach);
+					break;
+
+				case "5":
+					InTuoiLonNhat(danhSach);
+					break;
+
+				case "6":
+					SapXepTheoTuoi(danhSach);
+					break;
+
+				case "7":
+					ThemHocSinh(danhSach);
+					break;
+
+				case "0":
+					stop = true;
+					Console.WriteLine("Đã thoát.");
+					break;
+
+				default:
+					Console.WriteLine("Lựa chọn không hợp lệ.");
+					break;
+			}
+
+			Console.WriteLine("\nẤn Enter để tiếp tục...");
+			Console.ReadLine();
+			Console.Clear();
+		}
+	}
+
+	static void Menu()
+	{
+		Console.WriteLine("=== QUẢN LÝ HỌC SINH LINQ ===");
+		Console.WriteLine("1. In toàn bộ học sinh");
+		Console.WriteLine("2. Học sinh tuổi 15–18");
+		Console.WriteLine("3. Học sinh tên bắt đầu bằng 'A'");
+		Console.WriteLine("4. Tổng tuổi");
+		Console.WriteLine("5. Học sinh có tuổi lớn nhất");
+		Console.WriteLine("6. Sắp xếp theo tuổi tăng dần");
+		Console.WriteLine("7. Nhập thêm học sinh từ bàn phím");
+		Console.WriteLine("0. Thoát");
+	}
+
+	static void ThemHocSinh(List<Pupil> ds)
+	{
+		Pupil hs = new Pupil();
+		hs.Nhap();
+		ds.Add(hs);
+		Console.WriteLine("✔ Đã thêm học sinh mới!");
+	}
+
+	static void InTatCa(List<Pupil> ds)
+	{
+		Console.WriteLine("=== Danh sách học sinh ===");
+		ds.ForEach(h => h.Xuat());
+	}
+
+	static void InTuoi15_18(List<Pupil> ds)
+	{
+		Console.WriteLine("=== Học sinh tuổi 15–18 ===");
+		var kq = ds.Where(h => h.YearsOld >= 15 && h.YearsOld <= 18);
+		foreach (var h in kq) h.Xuat();
+	}
+
+	static void InTenBatDauA(List<Pupil> ds)
+	{
+		Console.WriteLine("=== Học sinh tên bắt đầu bằng A ===");
+		var kq = ds.Where(h => h.FullName.StartsWith("A", StringComparison.OrdinalIgnoreCase));
+		foreach (var h in kq) h.Xuat();
+	}
+
+	static void TinhTongTuoi(List<Pupil> ds)
+	{
+		Console.WriteLine("=== Tổng tuổi ===");
+		int tong = ds.Sum(h => h.YearsOld);
+		Console.WriteLine("Tổng tuổi = " + tong);
+	}
+
+	static void InTuoiLonNhat(List<Pupil> ds)
+	{
+		Console.WriteLine("=== Học sinh lớn tuổi nhất ===");
+		int max = ds.Max(h => h.YearsOld);
+		var kq = ds.Where(h => h.YearsOld == max);
+		foreach (var h in kq) h.Xuat();
+	}
+
+	static void SapXepTheoTuoi(List<Pupil> ds)
+	{
+		Console.WriteLine("=== Sắp xếp theo tuổi tăng dần ===");
+		var kq = ds.OrderBy(h => h.YearsOld);
+		foreach (var h in kq) h.Xuat();
+	}
+}
